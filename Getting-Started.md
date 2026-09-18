@@ -25,6 +25,41 @@ Pass a valid string to the `metric` parameter. PySliceKit automatically understa
 | `mae`, `rmse`, `mse` | Regression | lower is better | Bootstrap CI |
 | `r2` | Regression | higher is better | Bootstrap CI |
 
+
+## Statistical Corrections in v2.0.1
+
+When PySliceKit evaluates multiple subgroups, it may perform many statistical tests simultaneously.
+
+Testing many hypotheses increases the possibility of obtaining statistically significant results by chance. PySliceKit v2.0.1 provides multiple-comparisons correction methods to help interpret these results.
+
+### Available Correction Methods
+
+| Method | Purpose |
+|---|---|
+| Bonferroni | Controls the family-wise error rate |
+| Benjamini–Hochberg | Controls the false discovery rate |
+
+### Bonferroni Correction
+
+Bonferroni correction adjusts the significance threshold according to the number of hypotheses tested:
+
+\[
+\alpha_{\text{adjusted}} = \frac{\alpha}{m}
+\]
+
+where:
+
+- \(\alpha\) is the original significance level.
+- \(m\) is the number of statistical tests.
+
+### Benjamini–Hochberg Correction
+
+The Benjamini–Hochberg procedure ranks p-values and compares them with thresholds based on their rank and the selected false-discovery-rate level.
+
+For a detailed explanation, see the [Mathematics Behind PySliceKit](https://github.com/AnshumanTiwari2006/PySliceKit/wiki/Mathematics-Behind-PySliceKit) page.
+
+For the complete correction workflow, see the [Statistical Correction Guide](https://anshumantiwari2006.github.io/PySliceKit/correction_guide.html)
+
 ## What It Returns
 
 `pyslicekit.evaluate()` returns a list of `SliceResult` objects, sorted by absolute gap (worst performing segments first).
