@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v2.0.1] - Statistical Corrections and Bootstrap Improvements
+
+### Statistical Improvements
+
+- Added multiple-comparisons analysis for subgroup hypotheses.
+- Added Bonferroni correction for family-wise error-rate control.
+- Added Benjamini–Hochberg correction for false-discovery-rate control.
+- Added corrected significance reporting and comparison of uncorrected and corrected results.
+- Added independent verification of statistical correction calculations.
+
+### Bootstrap Improvements
+
+- Corrected the bootstrap significance calculation to use a two-tailed approach.
+- Improved the interpretation of bootstrap-based significance results.
+- Added analysis of the finite resolution of bootstrap p-values.
+- Investigated the relationship between the number of bootstrap resamples and multiple-comparisons correction.
+
+### Documentation
+
+- Added mathematical explanations of subgroup evaluation and statistical testing.
+- Added documentation covering Bonferroni and Benjamini–Hochberg corrections.
+- Added a new Mathematics Behind PySliceKit Wiki page.
+- Expanded documentation relating to statistical interpretation and correction methods.
+
+### Research and Verification
+
+- Evaluated the correction workflow across public classification and regression datasets.
+- Added verification materials for comparing corrected and uncorrected results.
+
 ## [v0.1.1] - Metadata Hotfix
 
 - Updated PyPI description metadata to render absolute image URLs.
