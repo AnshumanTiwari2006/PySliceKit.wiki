@@ -27,6 +27,43 @@ gap = segment_metric − overall_metric
 5. **Statistical significance testing** — each gap is tested to determine whether it's a genuine structural failure or random noise.
 6. **Sorting and rendering** — results are sorted by absolute gap, worst first. A heatmap (single-column slices only) and a ranked bar chart (all slices) are produced.
 
+
+## Multiple-Comparisons Correction
+
+PySliceKit evaluates multiple subgroups, which means that many statistical hypotheses may be tested during a single analysis.
+
+When many hypotheses are tested, some low p-values may occur by chance. PySliceKit v2.0.1 provides methods for correcting subgroup significance results.
+
+### Bonferroni Correction
+
+Bonferroni correction adjusts the significance threshold based on the number of tests:
+
+\[
+\alpha_{\text{adjusted}} = \frac{\alpha}{m}
+\]
+
+It is designed to control the family-wise error rate.
+
+### Benjamini–Hochberg Correction
+
+The Benjamini–Hochberg procedure ranks p-values and identifies results that satisfy a rank-based false-discovery-rate threshold.
+
+It is designed to control the false discovery rate rather than the family-wise error rate.
+
+### Interpreting Corrected Results
+
+A subgroup that is significant before correction may not remain significant after correction.
+
+Users should compare:
+
+- The original p-value
+- The corrected p-value or corrected significance decision
+- The subgroup sample size
+- The magnitude of the performance gap
+- The practical importance of the finding
+
+Statistical correction reduces the risk of over-interpreting results from a large number of simultaneous subgroup tests.
+
 ## Understanding the Gap Sign
 
 | Metric | Direction | Positive gap means... | Negative gap means... |
@@ -231,3 +268,6 @@ JSON additionally includes `slice_def`, the raw list of `[column, value]` pairs.
 ## Next Steps
 
 See the [[API Reference]] for the complete parameter reference, or the [[FAQ]] for quick answers to common questions.
+## Mathematical Background
+
+For a detailed explanation of the mathematical methods used by PySliceKit, see the [Mathematics Behind PySliceKit](https://github.com/AnshumanTiwari2006/PySliceKit/wiki/Mathematics-Behind-PySliceKit) Wiki page.
